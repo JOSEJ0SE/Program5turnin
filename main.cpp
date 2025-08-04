@@ -45,7 +45,7 @@ do{
     }while(numDays < 1);
 
     currentPopulation= static_cast<double>(startingOrganisms);
-    dailyIncrease= 1+(dailyIncreasePercent/100.);
+    dailyIncrease= 1+(dailyIncreasePercent/100.   );
 
     std::cout<< "\n--- Population Growth ---\n";
     std::cout<< std::left<< std::setw(6)<< "Day"<<"|"<<std::right<<std::setw(15)<<"population (rounded)\n";
