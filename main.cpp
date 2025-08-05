@@ -1,63 +1,52 @@
 #include <iostream>
-#include <iomanip>
-#include <cmath>
+#include <fstream>
+#include <string>
 #include <limits>
 int main() {
 
-  int startingOrganisms;
-  double dailyIncrease;
-  int numDays;
-  double currentPopulation;
-  double       dailyIncreasePercent;
 
-  std::cout << "--- population predictor ---\n";
-do{
-  std::cout << "starting number of organisms: ";
-  std::cin >> startingOrganisms;
-
-    if (std::cin.fail() || startingOrganisms < 2){
-      std::cout<<"invalid input. starting number of organisms must be 2 or more.\n";
-      std::cin.clear();
-      std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-    }
-  }while(startingOrganisms < 2);
+  const std::string FILENAME = "LineUp.txt";
   
-  do{
-    std::cout<< "enter the average daily population increase (as a percentage): ";
-    std::cin >> dailyIncreasePercent;
+  std::string studentName;
+  std::string first_student_name= " ";
+  std::string last_student_name= " ";
 
-    if (std::cin.fail() || dailyIncreasePercent < 0){
-      std::cout<<" invalid input. daily increase cannot be negative. please put a postive number\n";
-      std::cin.clear();
-      std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-    } 
-  }while(dailyIncreasePercent < 0);
-   
-  do{
-      std::cout<<"enter the number of days they will multiply(must be 1 or more): ";
-      std::cin >> numDays;
-      
-      if (std::cin.fail() || numDays < 1) {
-        std::cout<<"invalid input. number of days must be 1 or more.\n";
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        }
-    }while(numDays < 1);
+  int studentcount=0;
 
-    currentPopulation= static_cast<double>(startingOrganisms);
-    dailyIncrease= 1+(dailyIncreasePercent/100.   );
+  std::cout<< "--- Student lineup organizer ---\n";
 
-    std::cout<< "\n--- Population Growth ---\n";
-    std::cout<< std::left<< std::setw(6)<< "Day"<<"|"<<std::right<<std::setw(15)<<"population (rounded)\n";
-    std::cout<< "------------------------------------\n";
-    
-    for (int day = 1; day <= numDays; ++day){
-    
-  std::cout<<std::left<<std::setw(6)<<day<< "|"<<std::right<<std::setw(15)<<std::fixed<<std::setprecision (0) << std::round(currentPopulation)<< "\n";
-    
-currentPopulation= currentPopulation*dailyIncrease;
+  std::ifstream studentfile(FILENAME);
+
+  if (!studentfile.is_open()){
+  std::cout<< " error: could not open file\n" << FILENAME << "'.\n'";
+  std::cout<< " Please make sure the file exists in the same directory and try again.\n";
+    return 1;
   }
-    std::cout<< "------------------------------------\n";
-return 0; 
+  while(studentfile >> studentName){
+    studentcount++;
+    if (studentcount == 1){
+      first_student_name = studentName;
+      last_student_name = studentName;
+    } else{
+
+      if (studentName < first_student_name){
+        first_student_name = studentName;
       }
-    
+      if (studentName > last_student_name){
+        last_student_name = studentName;
+      }
+      }
+  }
+  studentfile.close();
+
+  std::cout<< "\n--- Student lineup ---\n";
+  if(studentcount==0) {
+    std::cout<< "No students are currently in the lineup.\n";
+     }else{ 
+  std::cout<< " total number of students: "<< studentcount<<"\n";
+  std::cout<< " first student in line: "<< first_student_name<<"\n";
+    std::cout<< " last student in line: "<< last_student_name<<"\n";
+      std::cout<< "--- End of Student Lineup ---\n";
+  }
+  return 0;
+}
