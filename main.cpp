@@ -2,51 +2,54 @@
 #include <fstream>
 #include <string>
 #include <limits>
+#include <iomanip>
 int main() {
 
+  std::string datafilename;
+  std::string townname;
+  int populationfigure;
+  int currentyear;
+  int numastrisks;
+  int linecount=0;
+  const int Intial_year=1900;
+  const int Year_interval=20;
 
-  const std::string FILENAME = "LineUp.txt";
-  
-  std::string studentName;
-  std::string first_student_name= " ";
-  std::string last_student_name= " ";
+  std::cout<<" ===== Population bar chart generator =====\n";
+  std::cout<< "Enter the name of the town: ";
 
-  int studentcount=0;
+  std::getline(std::cin, townname);
+  std::cout<< "enter the name of the data file: ";
+  std::cin>> datafilename;
 
-  std::cout<< "--- Student lineup organizer ---\n";
+  std::ifstream populationfile(datafilename);
 
-  std::ifstream studentfile(FILENAME);
-
-  if (!studentfile.is_open()){
-  std::cout<< " error: could not open file\n" << FILENAME << "'.\n'";
-  std::cout<< " Please make sure the file exists in the same directory and try again.\n";
+  if(!populationfile.is_open()){
+    std::cout<<"Error opening file: "<<datafilename<<"'\n";
+    std::cout<< "Please check that the file exists and is in the same directory.\n";
     return 1;
   }
-  while(studentfile >> studentName){
-    studentcount++;
-    if (studentcount == 1){
-      first_student_name = studentName;
-      last_student_name = studentName;
-    } else{
 
-      if (studentName < first_student_name){
-        first_student_name = studentName;
-      }
-      if (studentName > last_student_name){
-        last_student_name = studentName;
-      }
-      }
-  }
-  studentfile.close();
+  std::cout<< "\n"<<townname<<" population growth\n";
+  std::cout<< "(each * represents 1000 people)\n";
+  std::cout<< "----------------------------------------\n";
+  
+  while(populationfile>>populationfigure){
+    
+    linecount++;
 
-  std::cout<< "\n--- Student lineup ---\n";
-  if(studentcount==0) {
-    std::cout<< "No students are currently in the lineup.\n";
-     }else{ 
-  std::cout<< " total number of students: "<< studentcount<<"\n";
-  std::cout<< " first student in line: "<< first_student_name<<"\n";
-    std::cout<< " last student in line: "<< last_student_name<<"\n";
-      std::cout<< "--- End of Student Lineup ---\n";
-  }
+    currentyear= Intial_year + ((linecount-1)*Year_interval);
+    numastrisks=populationfigure/1000;
+
+    std::cout<<std::left<<std::setw(4)<< currentyear<<" ";
+
+    for(int i=0; i<numastrisks; i++){
+      std::cout<<"*";
+    }
+    std::cout<<"\n";
+    }
+  populationfile.close();
+
+  std::cout<< " ---------------------------------------\n";
+  std::cout<< "Chart generated successfully.\n";
   return 0;
 }
